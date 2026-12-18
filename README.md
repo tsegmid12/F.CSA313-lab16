@@ -43,7 +43,7 @@ EP нь насыг хүчинтэй тарифын ангиудад хувааж
 
 ## Нотолгооны файлууд
 
-`results/` доторх эхлэлийн хувилбар, улаан тест, зассан build, JaCoCo, PIT-ийн бодит гаралтуудыг хадгалсан. `direct-push-rejected.txt` болон branch protection-ийн баталгаа хараахан үүсээгүй: GitHub browser-ийн удирдлага энэ орчинд төлөв уншиж чадсангүй. Branch protection-ийг GitHub Settings → Rules дээр main-д идэвхжүүлсний дараа шууд push-ийн татгалзсан гаралтыг тусад нь бүртгэнэ.
+`results/` доторх эхлэлийн хувилбар, улаан тест, зассан build, JaCoCo, PIT-ийн бодит гаралтуудыг хадгалсан. `results/direct-push-rejected.txt` нь `main` руу хийсэн бодит push GitHub-ийн дүрмээр татгалзсаны гаралт юм. Идэвхтэй branch ruleset нь `main` дээр PR шаардаж, `build` status check амжилттай болохыг шаарддаг; дүрмийн тойрох эрхтэй actor байхгүй. Мөн устгал болон non-fast-forward push-ийг хориглосон.
 
 ## Шаардлагатай командууд
 
@@ -51,5 +51,3 @@ EP нь насыг хүчинтэй тарифын ангиудад хувааж
 mvn -B clean verify
 mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
 ```
-
-GitHub: https://github.com/tsegmid12/F.CSA313-lab16/pull/1 . Teams Assignment-д холбоос явуулж, Turn in-ийг хугацаанд нь дарна уу.
