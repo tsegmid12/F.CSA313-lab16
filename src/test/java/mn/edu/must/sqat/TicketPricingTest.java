@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /** Specification-based boundary tests for ticket pricing. */
 class TicketPricingTest {
@@ -60,4 +62,38 @@ class TicketPricingTest {
         assertEquals(8500, tp.finalPrice(30, false, 10));
     }
 
+    @ParameterizedTest(name = "age {0} => {1}")
+    @CsvSource({"0,0", "1,0", "4,0", "5,0", "6,5000", "7,5000",
+        "16,5000", "17,5000", "18,10000", "19,10000", "63,10000",
+        "64,10000", "65,4000", "66,4000", "119,4000", "120,4000"})
+    void basePriceAtBoundaries(int age, int expected) {
+        assertEquals(expected, tp.basePrice(age));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"-1", "121"})
+    void basePriceRejectsInvalidAges(int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.basePrice(age));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1,10000", "2,10000", "9,10000", "10,8500", "11,8500"})
+    void groupDiscountAtBoundaries(int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(30, false, groupSize));
+    }
+
+    @Test
+    void weekendAddsExactlyTwentyPercent() {
+        assertEquals(12000, tp.finalPrice(30, true, 1));
+    }
+
+    @Test
+    void weekendSurchargePrecedesGroupDiscount() {
+        assertEquals(10200, tp.finalPrice(30, true, 10));
+    }
+
+    @Test
+    void finalPriceRejectsAgeAboveMaximum() {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(121, false, 1));
+    }
 }
